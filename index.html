@@ -188,6 +188,28 @@
 		</div>
 	</footer>
 
+	<!-- Hidden Netlify form to capture chat transcripts -->
+	<form name="chat-transcript" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="hidden">
+		<input type="hidden" name="form-name" value="chat-transcript" />
+		<input type="text" name="bot-field" />
+		<textarea name="transcript"></textarea>
+		<input type="email" name="email" />
+	</form>
+
+	<!-- Floating Chat Widget -->
+	<button class="chat-fab" aria-controls="chat-panel" aria-expanded="false" aria-label="Open chat">Chat</button>
+	<aside class="chat-panel" id="chat-panel" aria-hidden="true" aria-label="Chat with InternsWorld">
+		<header class="chat-header">
+			<strong>InternsWorld</strong>
+			<button class="chat-close" aria-label="Close chat">×</button>
+		</header>
+		<div class="chat-messages" role="log" aria-live="polite"></div>
+		<form class="chat-input" autocomplete="off">
+			<input type="text" name="message" placeholder="Type your message…" aria-label="Your message" required />
+			<button type="submit" class="btn btn-primary">Send</button>
+		</form>
+	</aside>
+
 	<script src="script.js"></script>
 </body>
 </html>
