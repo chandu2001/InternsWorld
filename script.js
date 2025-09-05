@@ -200,7 +200,7 @@
 		});
 
 		nextPrompt();
-		setOpen(true);
+		setOpen(false);
 	})();
 })();
 
