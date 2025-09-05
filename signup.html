@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Sign Up — InternsWorld</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a href="index.html" class="brand"><span class="brand-mark">IW</span><span class="brand-text">InternsWorld</span></a>
+		</div>
+	</header>
+	<main class="section">
+		<div class="container">
+			<h1 class="section-title">Create your account</h1>
+			<div class="card">
+				<form class="contact-form" id="signup-form" novalidate>
+					<div class="form-grid">
+						<label><span>Name</span><input type="text" name="name" required aria-describedby="signup-name-err"/></label>
+						<label><span>Email</span><input type="email" name="email" required aria-describedby="signup-email-err"/></label>
+						<label class="full"><span>Password</span><input type="password" name="password" required minlength="6" aria-describedby="signup-pass-err"/></label>
+						<label class="full"><span>Account Type</span>
+							<select name="type" required>
+								<option value="">Select</option>
+								<option value="student">Student</option>
+								<option value="employer">Employer</option>
+							</select>
+						</label>
+					</div>
+					<div id="signup-name-err" class="form-status" aria-live="polite"></div>
+					<div id="signup-email-err" class="form-status" aria-live="polite"></div>
+					<div id="signup-pass-err" class="form-status" aria-live="polite"></div>
+					<div class="form-actions">
+						<button type="submit" class="btn btn-primary">Create account</button>
+						<a class="btn btn-ghost" href="login.html">I already have an account</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</main>
+	<script src="script.js" async></script>
+</body>
+</html>
+
+

@@ -1,4 +1,8 @@
 (function() {
+	// Show loader during initial load
+	const loader = document.getElementById('app-loader');
+	if (loader) loader.classList.add('active');
+	window.addEventListener('load', () => { if (loader) loader.classList.remove('active'); });
 	const navToggle = document.querySelector('.nav-toggle');
 	const nav = document.querySelector('#primary-nav');
 	if (navToggle && nav) {
@@ -201,6 +205,63 @@
 
 		nextPrompt();
 		setOpen(false);
+	})();
+
+	// Basic client-side validation for login/signup
+	function attachFormValidation(formId, rules) {
+		const form = document.getElementById(formId);
+		if (!form) return;
+		form.addEventListener('submit', (e) => {
+			let valid = true;
+			rules.forEach((rule) => {
+				const el = form.querySelector(`[name="${rule.name}"]`);
+				const errEl = rule.errId ? document.getElementById(rule.errId) : null;
+				let msg = '';
+				if (!el) return;
+				const val = (el.value || '').trim();
+				if (rule.required && !val) { msg = `${rule.label} is required.`; }
+				else if (rule.type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { msg = 'Enter a valid email.'; }
+				else if (rule.min && val.length < rule.min) { msg = `${rule.label} must be at least ${rule.min} characters.`; }
+				if (errEl) errEl.textContent = msg;
+				if (msg) valid = false;
+			});
+			if (!valid) e.preventDefault();
+		});
+	}
+
+	attachFormValidation('login-form', [
+		{ name: 'email', label: 'Email', required: true, type: 'email', errId: 'login-email-err' },
+		{ name: 'password', label: 'Password', required: true, min: 6, errId: 'login-pass-err' }
+	]);
+
+	attachFormValidation('signup-form', [
+		{ name: 'name', label: 'Name', required: true, errId: 'signup-name-err' },
+		{ name: 'email', label: 'Email', required: true, type: 'email', errId: 'signup-email-err' },
+		{ name: 'password', label: 'Password', required: true, min: 6, errId: 'signup-pass-err' }
+	]);
+
+	// Mock search results for students page
+	(function initSearch(){
+		const form = document.getElementById('search-form');
+		const results = document.getElementById('results');
+		if (!form || !results) return;
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const q = (form.q.value||'').trim();
+			const loc = (form.loc.value||'').trim();
+			results.innerHTML = '';
+			const items = [
+				{ title: 'Frontend Intern', loc: 'Remote', type: 'Remote', dur: '3-6 months' },
+				{ title: 'Data Analyst Intern', loc: 'Bengaluru', type: 'Onsite', dur: '0-3 months' }
+			].filter(it => (!q || it.title.toLowerCase().includes(q.toLowerCase())) && (!loc || it.loc.toLowerCase().includes(loc.toLowerCase())));
+			if (items.length === 0) { results.innerHTML = '<p>No results yet. Check back soon.</p>'; return; }
+			items.forEach(it => {
+				const card = document.createElement('div');
+				card.className = 'card';
+				card.innerHTML = `<h3>${it.title}</h3><p>${it.loc} • ${it.type} • ${it.dur}</p>`;
+				results.appendChild(card);
+			});
+		});
 	})();
 })();
 

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>For Students — InternsWorld</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a href="index.html" class="brand"><span class="brand-mark">IW</span><span class="brand-text">InternsWorld</span></a>
+		</div>
+	</header>
+	<main class="section">
+		<div class="container">
+			<h1 class="section-title">Find Your Next Internship</h1>
+			<p class="section-sub">Browse internships and apply with a profile tailored to your strengths.</p>
+			<div class="card">
+				<form class="contact-form" id="search-form">
+					<div class="form-grid">
+						<label><span>Keyword</span><input type="text" name="q" placeholder="e.g., frontend, data" /></label>
+						<label><span>Location</span><input type="text" name="loc" placeholder="City or Remote" /></label>
+						<label><span>Type</span>
+							<select name="type">
+								<option value="">Any</option>
+								<option>Remote</option>
+								<option>Onsite</option>
+							</select>
+						</label>
+						<label><span>Duration</span>
+							<select name="dur">
+								<option value="">Any</option>
+								<option>0-3 months</option>
+								<option>3-6 months</option>
+								<option>6+ months</option>
+							</select>
+						</label>
+					</div>
+					<div class="form-actions">
+						<button type="submit" class="btn btn-primary">Search</button>
+					</div>
+				</form>
+				<div id="results" class="grid" style="margin-top:12px"></div>
+			</div>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div class="footer-brand"><span class="brand-mark">IW</span><span class="brand-text">InternsWorld</span></div>
+		</div>
+	</footer>
+	<script src="script.js" async></script>
+</body>
+</html>
+
+
