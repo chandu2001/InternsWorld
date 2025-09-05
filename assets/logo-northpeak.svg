@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <g fill="#cbd5e1">
+    <path d="M40 45 L60 25 L80 45 Z" fill="#22d3ee"/>
+    <text x="90" y="40" font-family="Inter, Arial" font-size="24" font-weight="700">NorthPeak</text>
+  </g>
+</svg>
+

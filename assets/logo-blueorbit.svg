@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <g fill="#cbd5e1">
+    <circle cx="50" cy="30" r="10" fill="#22d3ee"/>
+    <ellipse cx="50" cy="30" rx="18" ry="8" fill="none" stroke="#7c5cff" stroke-width="3"/>
+    <text x="80" y="40" font-family="Inter, Arial" font-size="24" font-weight="700">BlueOrbit</text>
+  </g>
+</svg>
+

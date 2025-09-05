@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <rect width="200" height="60" rx="10" fill="none"/>
+  <g fill="#cbd5e1">
+    <path d="M30 45 L50 15 L70 45 Z" fill="#7c5cff"/>
+    <text x="80" y="40" font-family="Inter, Arial" font-size="24" font-weight="700">ApexSoft</text>
+  </g>
+</svg>
+
